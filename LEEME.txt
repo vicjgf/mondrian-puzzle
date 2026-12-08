@@ -1,0 +1,5 @@
+MONDRIAN PUZZLE - paquete web (PWA)
+1) Sube TODOS estos archivos a un hosting con https (por ejemplo Netlify Drop o GitHub Pages).
+2) Abre la direccion en Chrome del celular: debe poder "Instalarse".
+3) Entra a pwabuilder.com, pega la direccion y genera el paquete de Android (Google Play).
+Archivos: index.html (el juego), manifest.webmanifest, sw.js, icon-192.png, icon-512.png, icon-512-maskable.png
