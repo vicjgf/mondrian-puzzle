@@ -150,7 +150,7 @@ function render(){
  label();
  if(pcs.every(p=>p.x!==null)){
   if(shown)return;shown=true;
-  if(mode==='lv'){if(!done.includes(L)){done.push(L);try{localStorage.setItem('mp4-done',JSON.stringify(done))}catch(e){}}label();chips();over('¡Resuelto!','','Siguiente reto',()=>step(1))}
+  if(mode==='lv'){if(!done.includes(L)){done.push(L);try{localStorage.setItem('mp4-done',JSON.stringify(done))}catch(e){}}label();chips();over('¡Resuelto!','','Siguiente reto',()=>step(1,true))}
   else if(mode==='rnd')over('¡Resuelto!','','Otro al azar',newRandom);
   else over('¡Resuelto!','','Seguir',hide,'Limpiar tablero',clean)}
  else shown=false}
@@ -172,9 +172,16 @@ function up(){const d=dr;dr=null;if(!d)return;gh.style.display='none';fl.style.d
   else if(p.x===null){[p.w,p.h]=[p.h,p.w]}else{p.x=p.y=null}}
  else if(d.ok){p.x=d.t[0];p.y=d.t[1];if(p.col==='k')recount()}
  render()}
-function step(k){hide();
+function go(f,last){F=f;try{localStorage.setItem('mp4-f',F)}catch(e){}const l=list();L=last?l[l.length-1]:l[0];mk()}
+function step(k,solved){hide();
  if(mode==='rnd'){if(k>0)return newRandom();if(hist.length>1){hist.pop();rb=hist[hist.length-1].map(b=>b.slice());rate(rb);mk()}return}
- const l=list(),i=l.indexOf(L)+k;L=l[Math.max(0,Math.min(l.length-1,i))];
+ const l=list(),i=l.indexOf(L)+k;
+ if(i>=l.length){ // fin de la categoría: pasa a la siguiente (o felicita al terminar todo); nunca recarga el mismo reto
+  if(mode==='lv'&&F<5)return go(F+1,false);
+  if(mode==='lv'&&solved)return over('¡Completaste los 250 retos!','Ya recorriste las cinco categorías. ¡Felicidades!','Volver a 1★',()=>{hide();go(1,false)});
+  return}
+ if(i<0){if(mode==='lv'&&F>1)go(F-1,true);return}
+ L=l[i];
  if(mode==='free'){fb=LV[L-1].slice(2).map(b=>b.slice());rate(fb)}
  mk()}
 $('pv').onclick=()=>step(-1);$('nx').onclick=()=>step(1);
